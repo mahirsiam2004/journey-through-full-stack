@@ -31,6 +31,22 @@ const getUserFromDB = async () =>{
     return result.rows
 }
 
+const updateUserFromDB = async (id: string, payload: any) => {
+  const { name } = payload;
+
+  const result = await pool.query(
+    `
+      UPDATE users
+      SET name = $1
+      WHERE id = $2
+      RETURNING id, name, email, role, created_at
+    `,
+    [name, id]
+  );
+
+  return result.rows[0];
+};
+
 
 const getSingleUserFromDB = async (id:string) =>{
 
@@ -44,10 +60,28 @@ const getSingleUserFromDB = async (id:string) =>{
 }
 
 
+
+const getUserByEmailFromDB = async (email: string) => {
+  const result = await pool.query(
+    `SELECT * FROM users WHERE email = $1`,
+    [email]
+  );
+
+  return result.rows[0];
+};
+
+
+
+
+
+
 export const userService = {
   createUserIntoDB,
   getUserFromDB,
   getSingleUserFromDB,
+  updateUserFromDB,
+  getUserByEmailFromDB,
+ 
 };
 
 

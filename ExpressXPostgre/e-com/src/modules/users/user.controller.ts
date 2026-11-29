@@ -50,6 +50,34 @@ const getSingleUser = async (req: Request, res: Response) => {
   }
 };
 
+const updateUser = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await userService.updateUserFromDB(id, req.body);
+
+    if (!result) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "User Updated successfully",
+      data: result,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Something went wrong",
+      error: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
+};
+
 const getAllUser = async (req: Request, res: Response) => {
   try {
     const result = await userService.getUserFromDB();
@@ -70,8 +98,11 @@ const getAllUser = async (req: Request, res: Response) => {
   }
 };
 
+
 export const userController = {
   createUser,
   getAllUser,
   getSingleUser,
+  updateUser,
+  
 };

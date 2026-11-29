@@ -1,11 +1,16 @@
-import dotenv from "dotenv"
-import path from "path"
+
+import dotenv from "dotenv";
+import path from "path";
+
 dotenv.config({
-    path:path.join(process.cwd(), ".env")
-})
+  path: path.join(process.cwd(), ".env"),
+});
 
 const config = {
-port : process.env.PORT , 
-connection_string:process.env.PG_URI as string
-}
-export default config
+  port: process.env.PORT,
+  connection_string: process.env.PG_URI as string,
+  jwt_secret: process.env.JWT_SECRET as string,
+  jwt_expires: process.env.JWT_EXPIRES_IN as string || "7d" as string,
+};
+
+export default config;
