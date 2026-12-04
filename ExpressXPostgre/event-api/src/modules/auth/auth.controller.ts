@@ -14,6 +14,21 @@ const register: RequestHandler = async (req, res) => {
   }
 };
 
+
+const login:RequestHandler = async (req,res) => {
+  try {
+
+
+    const result = await authService.login(req.body)
+    res.send(result)
+
+    
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+
 export const authController = {
   register,
 };
