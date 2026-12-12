@@ -1,0 +1,15 @@
+# Module 15: Data Manipulation and Joins
+
+1. [Handling NULL With COALESCE](./15-1-coalesce.sql)
+2. [LIMIT and OFFSET Pagination](./15-2-limit-offset.sql)
+3. [Updating Data](./15-3-update.sql)
+4. [Deleting Data](./15-4-delete.sql)
+5. [GROUP BY](./15-5-group-by.sql)
+6. [GROUP BY with HAVING](./15-6-having.sql)
+7. [Foreign Key Explained](./15-7-foreign-key-explanation.sql)
+8. [Adding a Foreign Key Constraint](./15-8-add-foreign-key.sql)
+9. [Understanding INNER JOIN](./15-9-inner-join.sql)
+10. [LEFT JOIN](./15-10-left-join.sql)
+11. [RIGHT and FULL JOIN](./15-11-right-and-full-join.sql)
+12. [All Joins Overview](./15-12-all-joins.sql)
+13. [Practice Task](./15-13-practice-task.sql)
